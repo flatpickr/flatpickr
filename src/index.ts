@@ -1477,7 +1477,10 @@ function FlatpickrInstance(
       );
 
       if (lostFocus && isIgnored) {
-        if (self.config.allowInput) {
+        if (
+          self.config.allowInput &&
+          self._input.value.trimEnd() !== getDateStr()
+        ) {
           self.setDate(
             self._input.value,
             false,
