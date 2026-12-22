@@ -1078,6 +1078,32 @@ describe("flatpickr", () => {
       expect(fp.selectedDates[0].getMinutes()).toEqual(17);
     });
 
+    it("preserves time input changes when clicking outside with allowInput enabled", () => {
+      const onChange = jest.fn();
+      createInstance({
+        allowInput: true,
+        enableTime: true,
+        time_24hr: true,
+        dateFormat: "Y-m-d H:i",
+        defaultDate: "2001-01-01 01:01",
+        onChange,
+      });
+
+      fp.open();
+      fp.hourElement!.focus();
+      fp.hourElement!.value = "20";
+      fp.minuteElement!.value = "17";
+
+      simulate("mousedown", document.body, { which: 1 }, MouseEvent);
+      fp.hourElement!.blur();
+      jest.runAllTimers();
+
+      expect(fp.selectedDates[0].getHours()).toEqual(20);
+      expect(fp.selectedDates[0].getMinutes()).toEqual(17);
+      expect(fp.input.value).toEqual("2001-01-01 20:17");
+      expect(onChange.mock.calls[0][1]).toEqual("2001-01-01 20:17");
+    });
+
     it("Renders week numbers correctly", () => {
       createInstance({
         weekNumbers: true,
