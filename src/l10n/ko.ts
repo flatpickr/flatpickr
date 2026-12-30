@@ -60,6 +60,12 @@ export const Korean: CustomLocale = {
 
   rangeSeparator: " ~ ",
   amPM: ["오전", "오후"],
+  weekAbbreviation: "주",
+  scrollTitle: "스크롤하여 값 변경",
+  toggleTitle: "클릭하여 전환",
+  monthAriaLabel: "월",
+  hourAriaLabel: "시간",
+  minuteAriaLabel: "분",
 };
 
 fp.l10ns.ko = Korean;
